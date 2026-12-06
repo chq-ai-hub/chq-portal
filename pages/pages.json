@@ -1,7 +1,16 @@
 {
-  "version": "1.2.0",
+  "version": "1.3.0",
   "lastUpdated": "2026-12-06",
   "pages": [
+    {
+      "id": "entrances",
+      "title": "站点入口与账号备忘",
+      "file": "pages/_entrances.html",
+      "category": "系统",
+      "version": "1.0.0",
+      "date": "2026-12-06",
+      "description": "两个站点地址 + 两套登录账号密码，一页对齐，可一键复制"
+    },
     {
       "id": "welcome",
       "title": "欢迎使用 CHQ Portal",

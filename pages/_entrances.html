@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>站点入口与账号备忘</title>
+<style>
+  :root{
+    --bg:#0a0a0f; --card:#12121a; --card2:#16161f;
+    --text:#f5f5f7; --text2:#a1a1a6; --text3:#6e6e73;
+    --gold:#c9a227; --gold-light:#e8d5a3; --rose:#b76e79;
+    --border:rgba(255,255,255,0.09);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--bg); color:var(--text); line-height:1.65;
+    padding:56px 32px 72px; max-width:900px; margin:0 auto;
+    -webkit-font-smoothing:antialiased;
+  }
+  .hero{text-align:center;margin-bottom:44px;padding-bottom:32px;border-bottom:1px solid var(--border);}
+  .hero h1{font-size:2rem;font-weight:700;letter-spacing:.5px;
+    background:linear-gradient(135deg,var(--gold-light),var(--gold),var(--rose));
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+  .hero p{font-size:.95rem;color:var(--text2);margin-top:10px;}
+  .tip{font-size:.82rem;color:var(--text3);margin-top:14px;}
+  .card{
+    background:linear-gradient(160deg,var(--card2),var(--card));
+    border:1px solid var(--border); border-radius:18px;
+    padding:26px 26px 22px; margin-bottom:22px; position:relative; overflow:hidden;
+  }
+  .card::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;
+    background:linear-gradient(180deg,var(--gold),var(--rose));opacity:.85;}
+  .card-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px;}
+  .badge{font-size:.72rem;letter-spacing:.8px;text-transform:uppercase;
+    color:#0a0a0f;background:linear-gradient(135deg,var(--gold-light),var(--gold));
+    padding:3px 10px;border-radius:999px;font-weight:700;}
+  .badge.new{background:linear-gradient(135deg,#d8b45a,#b76e79);}
+  .card h2{font-size:1.18rem;font-weight:650;}
+  .card .desc{font-size:.86rem;color:var(--text2);margin:6px 0 18px;}
+  .row{display:grid;grid-template-columns:76px 1fr;gap:10px;align-items:center;
+    padding:9px 0;border-top:1px dashed rgba(255,255,255,0.07);}
+  .row:first-of-type{border-top:none;}
+  .k{font-size:.8rem;color:var(--text3);letter-spacing:.5px;}
+  .v{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0;}
+  .v a{color:var(--gold-light);text-decoration:none;font-size:.9rem;
+    word-break:break-all;border-bottom:1px solid rgba(201,162,39,0.28);}
+  .v a:hover{color:#fff;border-bottom-color:var(--gold);}
+  code{font-family:"SF Mono",Consolas,Monaco,monospace;font-size:.9rem;color:#fff;
+    background:rgba(255,255,255,0.06);padding:3px 9px;border-radius:7px;letter-spacing:.4px;}
+  .copy{border:1px solid var(--border);background:rgba(255,255,255,0.04);
+    color:var(--text2);font-size:.74rem;padding:3px 10px;border-radius:7px;cursor:pointer;
+    transition:all .18s;font-family:inherit;}
+  .copy:hover{color:#0a0a0f;background:var(--gold-light);border-color:var(--gold-light);}
+  .copy.done{color:#0a0a0f;background:var(--gold);border-color:var(--gold);}
+  .foot{margin-top:40px;padding-top:22px;border-top:1px solid var(--border);
+    font-size:.78rem;color:var(--text3);text-align:center;line-height:1.9;}
+  .foot b{color:var(--text2);font-weight:600;}
+  @media(max-width:560px){
+    body{padding:34px 18px 56px;}
+    .hero h1{font-size:1.5rem;}
+    .card{padding:20px 18px 16px;border-radius:14px;}
+    .row{grid-template-columns:1fr;gap:6px;padding:12px 0;}
+    .card h2{font-size:1.05rem;}
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>站点入口与账号备忘</h1>
+  <p>CHQ AI Hub · 两个地址、两套账号，一页对齐</p>
+  <div class="tip">本页为内部备忘页，凭据以明文记录，勿对外转发 · 更新于 2026-12-06</div>
+</div>
+
+<!-- 1. 门户 -->
+<div class="card">
+  <div class="card-head">
+    <span class="badge">原有</span>
+    <h2>CHQ Portal · 研发知识库门户</h2>
+  </div>
+  <div class="desc">2026-07-16 建站，含登录门、侧边导航、页面框架；本次仅新增一页，其余未改动。</div>
+
+  <div class="row">
+    <div class="k">线上地址</div>
+    <div class="v">
+      <a href="https://chq-ai-hub.github.io/chq-portal/" target="_blank" rel="noopener">https://chq-ai-hub.github.io/chq-portal/</a>
+      <button class="copy" data-copy="https://chq-ai-hub.github.io/chq-portal/">复制</button>
+    </div>
+  </div>
+  <div class="row">
+    <div class="k">仓库地址</div>
+    <div class="v">
+      <a href="https://github.com/chq-ai-hub/chq-portal" target="_blank" rel="noopener">https://github.com/chq-ai-hub/chq-portal</a>
+      <button class="copy" data-copy="https://github.com/chq-ai-hub/chq-portal">复制</button>
+    </div>
+  </div>
+  <div class="row">
+    <div class="k">登录账号</div>
+    <div class="v"><code>admin</code><button class="copy" data-copy="admin">复制</button></div>
+  </div>
+  <div class="row">
+    <div class="k">登录密码</div>
+    <div class="v"><code>password</code><button class="copy" data-copy="password">复制</button></div>
+  </div>
+</div>
+
+<!-- 2. 智慧辽阳存档 -->
+<div class="card">
+  <div class="card-head">
+    <span class="badge new">本次新增</span>
+    <h2>智慧辽阳 · AI 产业全景对话存档</h2>
+  </div>
+  <div class="desc">九轮对话存档审校版：19 条引用全部核验、7 条换官方原文页、全链接可点击、星空粒子登录门、移动端适配。</div>
+
+  <div class="row">
+    <div class="k">线上地址</div>
+    <div class="v">
+      <a href="https://chq-ai-hub.github.io/chq-portal/pages/liaoyang-archive_v1.0.0.html" target="_blank" rel="noopener">https://chq-ai-hub.github.io/chq-portal/pages/liaoyang-archive_v1.0.0.html</a>
+      <button class="copy" data-copy="https://chq-ai-hub.github.io/chq-portal/pages/liaoyang-archive_v1.0.0.html">复制</button>
+    </div>
+  </div>
+  <div class="row">
+    <div class="k">文件位置</div>
+    <div class="v"><code>pages/liaoyang-archive_v1.0.0.html</code></div>
+  </div>
+  <div class="row">
+    <div class="k">登录账号</div>
+    <div class="v"><code>chenhongqiang</code><button class="copy" data-copy="chenhongqiang">复制</button></div>
+  </div>
+  <div class="row">
+    <div class="k">登录密码</div>
+    <div class="v"><code>CHQ123456</code><button class="copy" data-copy="CHQ123456">复制</button></div>
+  </div>
+</div>
+
+<div class="foot">
+  <b>同一个仓库、两个地址：</b>门户是根路径 <b>/</b>，存档在 <b>/pages/</b> 下，互不覆盖。<br>
+  新增页面只需两步：放进 <b>pages/</b> 目录，再在 <b>pages/pages.json</b> 注册一行。<br>
+  © 2026 CHQ Company · Richard Chen (ChenHongQiang)
+</div>
+
+<script>
+document.querySelectorAll('.copy').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var txt = btn.getAttribute('data-copy');
+    var done = function(){
+      var old = btn.textContent;
+      btn.textContent = '已复制'; btn.classList.add('done');
+      setTimeout(function(){ btn.textContent = old; btn.classList.remove('done'); }, 1500);
+    };
+    if(navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(txt).then(done).catch(function(){ fallback(txt); done(); });
+    }else{ fallback(txt); done(); }
+  });
+});
+function fallback(txt){
+  var ta = document.createElement('textarea');
+  ta.value = txt; ta.style.position='fixed'; ta.style.opacity='0';
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); }catch(e){}
+  document.body.removeChild(ta);
+}
+</script>
+</body>
+</html>
