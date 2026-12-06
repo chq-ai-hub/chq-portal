@@ -1,6 +1,6 @@
 {
-  "version": "1.1.0",
-  "lastUpdated": "2026-07-16",
+  "version": "1.2.0",
+  "lastUpdated": "2026-12-06",
   "pages": [
     {
       "id": "welcome",
@@ -19,6 +19,15 @@
       "version": "15.1.0",
       "date": "2026-07-16",
       "description": "全模型恢复 + 国产新势力，多维度大语言模型对比分析平台"
+    },
+    {
+      "id": "liaoyang-archive",
+      "title": "智慧辽阳 · AI 产业全景对话存档",
+      "file": "pages/liaoyang-archive_v1.0.0.html",
+      "category": "行业方案",
+      "version": "1.0.0",
+      "date": "2026-12-06",
+      "description": "九轮深度对话存档（审校版）：19 条引用全部核验、全链接可点击、星空登录门、移动端适配"
     }
   ]
 }
