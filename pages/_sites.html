@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>全部站点导航</title>
+<style>
+  :root{
+    --bg:#0a0a0f; --card:#12121a; --card2:#16161f;
+    --text:#f5f5f7; --text2:#a1a1a6; --text3:#6e6e73;
+    --gold:#c9a227; --gold-light:#e8d5a3; --rose:#b76e79;
+    --border:rgba(255,255,255,0.09);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--bg); color:var(--text); line-height:1.65;
+    padding:48px 32px 72px; max-width:1120px; margin:0 auto;
+    -webkit-font-smoothing:antialiased; overflow-x:hidden; max-width:100vw;
+  }
+  .hero,.stats,.search-wrap,.group,.grid,.foot{max-width:100%;}
+  .hero{text-align:center;margin-bottom:32px;padding-bottom:28px;border-bottom:1px solid var(--border);}
+  .hero h1{font-size:1.9rem;font-weight:700;letter-spacing:.5px;
+    background:linear-gradient(135deg,var(--gold-light),var(--gold),var(--rose));
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+  .hero p{font-size:.95rem;color:var(--text2);margin-top:10px;}
+  .tip{font-size:.82rem;color:var(--text3);margin-top:12px;}
+  .stats{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:20px 0 26px;}
+  .stat{background:var(--card2);border:1px solid var(--border);border-radius:14px;padding:10px 20px;text-align:center;min-width:110px;}
+  .stat .num{font-size:1.3rem;font-weight:700;color:var(--gold-light);}
+  .stat .lbl{font-size:.75rem;color:var(--text3);letter-spacing:.5px;}
+  .search-wrap{max-width:520px;margin:0 auto 34px;position:relative;}
+  .search-wrap input{
+    width:100%;background:var(--card2);border:1px solid var(--border);border-radius:12px;
+    color:var(--text);font-size:.92rem;padding:12px 16px 12px 42px;outline:none;}
+  .search-wrap input:focus{border-color:var(--gold);}
+  .search-wrap .icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text3);}
+  .group{margin-bottom:38px;}
+  .group-title{display:flex;align-items:center;gap:10px;font-size:1.08rem;font-weight:650;margin-bottom:16px;}
+  .group-title .dot{width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--rose));}
+  .group-title .count{font-size:.78rem;color:var(--text3);font-weight:400;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;}
+  .card{
+    background:linear-gradient(160deg,var(--card2),var(--card));
+    border:1px solid var(--border);border-radius:16px;padding:20px 20px 16px;
+    display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden;
+    min-width:0;transition:border-color .18s,transform .18s;
+  }
+  .card:hover{border-color:rgba(201,162,39,.45);transform:translateY(-2px);}
+  .card::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;
+    background:linear-gradient(180deg,var(--gold),var(--rose));opacity:.8;}
+  .card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+  .card h2{font-size:1rem;font-weight:650;line-height:1.4;min-width:0;overflow-wrap:break-word;}
+  .badges{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;flex-shrink:0;min-width:0;}
+  .badge{font-size:.68rem;letter-spacing:.6px;padding:3px 9px;border-radius:999px;font-weight:700;white-space:nowrap;}
+  .badge.personal{color:#0a0a0f;background:linear-gradient(135deg,var(--gold-light),var(--gold));}
+  .badge.hub{color:#0a0a0f;background:linear-gradient(135deg,#d8b45a,var(--rose));}
+  .badge.lock{color:var(--gold-light);background:rgba(201,162,39,.14);border:1px solid rgba(201,162,39,.3);}
+  .card .desc{font-size:.84rem;color:var(--text2);flex:1;overflow-wrap:break-word;}
+  .card-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px;flex-wrap:wrap;}
+  .url{font-size:.72rem;color:var(--text3);word-break:break-all;min-width:0;flex:1 1 auto;}
+  .open{
+    display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:.84rem;font-weight:600;
+    color:#0a0a0f;background:linear-gradient(135deg,var(--gold-light),var(--gold));
+    padding:8px 14px;border-radius:10px;white-space:nowrap;flex-shrink:0;transition:filter .18s;
+  }
+  .open:hover{filter:brightness(1.1);}
+  .empty{text-align:center;color:var(--text3);padding:40px 0;font-size:.9rem;}
+  .foot{margin-top:44px;padding-top:22px;border-top:1px solid var(--border);font-size:.78rem;color:var(--text3);text-align:center;line-height:1.9;}
+  .foot b{color:var(--text2);font-weight:600;}
+  @media(max-width:600px){
+    body{padding:30px 16px 56px;}
+    .hero h1{font-size:1.45rem;}
+    .grid{grid-template-columns:1fr;}
+    .stat{min-width:92px;padding:8px 14px;}
+    .url{flex:1 1 100%;order:2;}
+    .open{order:1;}
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>全部站点导航</h1>
+  <p>CHQ AI Hub · 名下独立站点统一入口，一页直达</p>
+  <div class="tip">点击卡片在新标签页打开原站，门户页面保持不动，关闭新标签即返回本页 · 凭据见「站点入口与账号备忘」</div>
+</div>
+
+<div class="stats" id="stats"></div>
+
+<div class="search-wrap">
+  <span class="icon">🔍</span>
+  <input type="text" id="search" placeholder="搜索站点名称或描述..." oninput="render(this.value)">
+</div>
+
+<div id="groups"></div>
+
+<div class="foot">
+  <b>数据来源：</b>GitHub 资产台账 v1.2（2026-12-08 全量在线核验，HTTP 200）<br>
+  带 🔒 标记的站点需登录，账号口令以备忘页为准 · © 2026 CHQ Company · Richard Chen (ChenHongQiang)
+</div>
+
+<script>
+var GROUPS = [
+  { key:"portal",  title:"入口门户" },
+  { key:"ai",      title:"AI 平台与创意" },
+  { key:"ent",     title:"企业方案与 POC" },
+  { key:"brand",   title:"内容品牌" },
+  { key:"edu",     title:"教学培训" }
+];
+
+var SITES = [
+  // 入口门户
+  { g:"portal", title:"Richard Chen · 陳宏强 主页", url:"https://chenhongqiang2025.github.io/chenhongqianggenaihub/", desc:"个人主页与 AI 知识库，Generative AI Solutions Architect", acct:"personal" },
+  { g:"portal", title:"陳宏强AI · 大模型聚合平台", url:"https://chenhongqiang2025.github.io/chqai/", desc:"图像 / 视频 / 大模型 / AI 智能体聚合入口", acct:"personal" },
+  { g:"portal", title:"Pensieve · 个人存档", url:"https://chenhongqiang2025.github.io/pensieve/", desc:"提示词、对话记录与日志的个人存档", acct:"personal" },
+  { g:"portal", title:"JCAI · 辽宁嘉创数智", url:"https://chenhongqiang2025.github.io/jengine-site/", desc:"公司站：AI 数据底座与智能体交付", acct:"personal" },
+  // AI 平台与创意
+  { g:"ai", title:"Agnes AI Workbench", url:"https://chenhongqiang2025.github.io/agnes-ai-workbench/", desc:"Agnes AI 工作台", acct:"personal" },
+  { g:"ai", title:"IBM Ontology POC Platform", url:"https://chenhongqiang2025.github.io/IBM-Ontology-POC-Platform/", desc:"本体论 POC 平台（需登录）", acct:"personal", lock:true },
+  { g:"ai", title:"CHQ Agnes Studio · 创意工作室 v2.0", url:"https://chq-ai-hub.github.io/chq-agnes-studio-web/", desc:"文生图 / 图生图 / 文生视频 / 关键帧动画", acct:"hub" },
+  { g:"ai", title:"CHQ Agnes · 全模态创意空间", url:"https://chq-ai-hub.github.io/chq-video-20260802/", desc:"全模态 AI 创意空间", acct:"hub" },
+  // 企业方案与 POC
+  { g:"ent", title:"FDU POD FDE · AI 价值审计治理", url:"https://chenhongqiang2025.github.io/chq-fdu-pod/", desc:"企业 AI 价值审计与治理档案（脱敏版）", acct:"personal" },
+  { g:"ent", title:"采购域 AI 原生 · 作战全书", url:"https://chenhongqiang2025.github.io/chq-procurement-playbook/", desc:"采购 AI 原生作战全书与证据仓库（脱敏版）", acct:"personal", lock:true },
+  { g:"ent", title:"采购协同智能体 POC 导览", url:"https://chenhongqiang2025.github.io/chq-procurement-poc-guide/", desc:"采购协同智能体 POC 工程讲解与演示导览", acct:"personal", lock:true },
+  { g:"ent", title:"供应链智能计划 · ATP Copilot", url:"https://chenhongqiang2025.github.io/Nongfu-Spring/", desc:"本体建模 + 知识图谱的供应链协同计划系统", acct:"personal" },
+  { g:"ent", title:"一瓶水 · 本体决策中枢 Demo", url:"https://chenhongqiang2025.github.io/nfs-bottle-water/", desc:"550ml 红瓶天然水的本体智能决策中枢演示", acct:"personal" },
+  { g:"ent", title:"销售预测本体论 · 决策平台", url:"https://chenhongqiang2025.github.io/Richard-Mercedes-Benz-ontology-platform/", desc:"销售预测本体论智能决策平台", acct:"personal" },
+  { g:"ent", title:"运营域 AI 原生参考架构", url:"https://chenhongqiang2025.github.io/chq-ai-native-ops-arch/", desc:"企业运营域 AI 原生重塑通用参考架构", acct:"personal", lock:true },
+  // 内容品牌
+  { g:"brand", title:"3RBeauty", url:"https://chenhongqiang2025.github.io/3rbeauty/", desc:"Reduce · Release · Restore，健康美容哲学品牌", acct:"personal" },
+  { g:"brand", title:"大明中枢 · 六部厂卫官制", url:"https://chenhongqiang2025.github.io/daming-zhongshu/", desc:"明代帝王六部厂卫官制可视化", acct:"personal" },
+  { g:"brand", title:"KUAKUA 夸夸", url:"https://chenhongqiang2025.github.io/kuakua/", desc:"Romanticize yourself，自爱生活方式品牌", acct:"personal" },
+  { g:"brand", title:"CHQ 品牌设计系统 v1.1", url:"https://chenhongqiang2025.github.io/chq-brand-system/", desc:"色彩 / 字体 / 组件 / 双场景 / 动效参考", acct:"personal" },
+  // 教学培训
+  { g:"edu", title:"AI Camp 2026 · 夏令营课件", url:"https://chenhongqiang2025.github.io/ai-camp/", desc:"IBM × 大连高新园区 AI 夏令营互动课件，教学专用", acct:"personal" },
+  { g:"edu", title:"本体论与知识图谱教学平台", url:"https://chq-ai-hub.github.io/chq-ontology-teaching-platform/", desc:"Reveal.js 课件 + 知识图谱可视化建模平台", acct:"hub" }
+];
+
+function esc(s){ var d=document.createElement("div"); d.textContent=s; return d.innerHTML; }
+
+function acctLabel(a){ return a==="hub" ? "Hub" : "个人号"; }
+
+function cardHtml(s){
+  var badges = '<div class="badges">' +
+    '<span class="badge ' + s.acct + '">' + acctLabel(s.acct) + '</span>' +
+    (s.lock ? '<span class="badge lock">🔒 需口令</span>' : '') +
+    '</div>';
+  var host = "";
+  try { host = new URL(s.url).hostname; } catch(e){ host = s.url; }
+  return '<div class="card">' +
+    '<div class="card-top"><h2>' + esc(s.title) + '</h2>' + badges + '</div>' +
+    '<div class="desc">' + esc(s.desc) + '</div>' +
+    '<div class="card-foot"><span class="url">' + esc(host) + '</span>' +
+    '<a class="open" href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">打开 ↗</a>' +
+    '</div></div>';
+}
+
+function render(query){
+  var q = (query || "").trim().toLowerCase();
+  var list = SITES.filter(function(s){
+    if(!q) return true;
+    return (s.title + " " + s.desc + " " + s.g).toLowerCase().indexOf(q) !== -1;
+  });
+  var html = "";
+  GROUPS.forEach(function(gr){
+    var items = list.filter(function(s){ return s.g === gr.key; });
+    if(items.length === 0) return;
+    html += '<div class="group"><div class="group-title"><span class="dot"></span>' +
+      esc(gr.title) + '<span class="count">(' + items.length + ')</span></div><div class="grid">' +
+      items.map(cardHtml).join("") + '</div></div>';
+  });
+  if(!list.length){ html = '<div class="empty">未找到匹配站点</div>'; }
+  document.getElementById("groups").innerHTML = html;
+
+  var lockCount = SITES.filter(function(s){ return s.lock; }).length;
+  var hubCount  = SITES.filter(function(s){ return s.acct === "hub"; }).length;
+  document.getElementById("stats").innerHTML =
+    '<div class="stat"><div class="num">' + SITES.length + '</div><div class="lbl">全部站点</div></div>' +
+    '<div class="stat"><div class="num">' + lockCount + '</div><div class="lbl">需口令</div></div>' +
+    '<div class="stat"><div class="num">' + hubCount + '</div><div class="lbl">Hub 账号</div></div>';
+}
+
+render("");
+</script>
+</body>
+</html>
