@@ -2,13 +2,13 @@
  * CHQ Portal Framework v1.0.0
  * Authentication Module
  * Copyright © 2026 CHQ Company. All rights reserved.
- * Author & Principal Architect: Richard Chen (ChenHongQiang)
+ * Author & Principal Architect: CHQ
  */
 
 const AUTH_CONFIG = {
   // Default credentials (change after first login)
-  username: 'admin',
-  passwordHash: '5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8', // "password" hashed
+  username: 'chq',
+  passwordHash: '3c5114a7e2d87f0e8f5cdf7a1b970fc6f4e30c6ea0ceeb5695ee54b6d24e11df', // "CHQ123456" hashed
   tokenKey: 'chq_portal_auth_token',
   userKey: 'chq_portal_user',
   sessionDuration: 24 * 60 * 60 * 1000, // 24 hours

@@ -1,6 +1,6 @@
 # CHQ Portal Framework
 
-> **Richard Chen (ChenHongQiang) Research & Development Knowledge Base · CHQ Company**
+> **CHQ Research & Development Knowledge Base · CHQ Company**
 >
 > 一个面向 GitHub Pages 部署的、支持登录认证与翻页浏览的 HTML Portal 框架。
 > An HTML Portal framework with authentication and pagination, designed for GitHub Pages deployment.
@@ -23,7 +23,7 @@
 
 ```
 chq-portal-v1.0.0/
-├── index.html                 # 登录入口页（默认账号: admin / 密码: password）
+├── index.html                 # 登录入口页（默认账号: chq / 密码: CHQ123456）
 ├── main.html                  # 主浏览框架页（需登录后访问）
 ├── 404.html                   # 404 错误页
 ├── VERSION                    # 当前版本号（v1.0.0）
@@ -267,7 +267,7 @@ This work is the exclusive intellectual property of CHQ Company.
 Unauthorized reproduction, distribution, or commercial exploitation in any form is strictly prohibited without prior written consent.
 
 **Author & Principal Architect**  
-Richard Chen (ChenHongQiang)
+CHQ
 
 ---
 
@@ -277,7 +277,7 @@ Richard Chen (ChenHongQiang)
 未经 CHQ Company 事先书面许可，任何单位或个人不得以任何形式复制、转载、修改或用于商业用途。
 
 **作者暨首席架构师**  
-Richard Chen（陈鸿强）
+CHQ
 
 ---
 

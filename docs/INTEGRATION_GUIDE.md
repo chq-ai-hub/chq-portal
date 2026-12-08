@@ -116,7 +116,7 @@ console.log(errors); // 空数组表示验证通过
 
 ```javascript
 const AUTH_CONFIG = {
-  username: 'admin',
+  username: 'chq',
   passwordHash: '您的SHA256哈希值', // 使用 SHA256("您的密码")
   // ...
 };
@@ -217,4 +217,4 @@ A: 检查浏览器控制台报错，通常是 `pages.json` 格式错误或文件
 
 CHQ Portal Framework
 Copyright © 2026 CHQ Company. All rights reserved.
-Author & Principal Architect: Richard Chen (ChenHongQiang)
+Author & Principal Architect: CHQ

@@ -2,7 +2,7 @@
  * CHQ Portal Framework v1.0.0
  * Router & Pagination Module
  * Copyright © 2026 CHQ Company. All rights reserved.
- * Author & Principal Architect: Richard Chen (ChenHongQiang)
+ * Author & Principal Architect: CHQ
  */
 
 const Router = {
