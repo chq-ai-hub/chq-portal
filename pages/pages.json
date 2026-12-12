@@ -1,6 +1,6 @@
 {
-  "version": "1.4.1",
-  "lastUpdated": "2026-12-09",
+  "version": "1.4.2",
+  "lastUpdated": "2026-12-12",
   "pages": [
     {
       "id": "entrances",
@@ -43,8 +43,8 @@
       "title": "全部站点导航",
       "file": "pages/_sites.html",
       "category": "站点导航",
-      "version": "1.0.1",
-      "date": "2026-12-09",
+      "version": "1.0.2",
+      "date": "2026-12-12",
       "description": "名下 22 个独立站点统一入口，点击卡片新标签打开，门户页面保持不动"
     }
   ]
